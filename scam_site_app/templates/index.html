@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <span class="badge">Публикация только после проверки</span>
+    <h1>Поиск по опубликованным отзывам</h1>
+    <p>Авторы скрыты. Любую запись можно обжаловать или отправить запрос на удаление/исправление.</p>
+  </div>
+  <form method="get" class="search-bar">
+    <input type="text" name="q" value="{{ q }}" placeholder="ФИО, компания, УНП, сайт, Telegram, текст...">
+    <button type="submit">Найти</button>
+  </form>
+</section>
+
+<section class="grid two-col">
+  <div>
+    <h2>Опубликованные записи</h2>
+    {% if reports %}
+      <div class="stack">
+      {% for report in reports %}
+        <article class="card report-card">
+          <div class="meta-row">
+            <span class="tag">{{ 'Физ. лицо' if report.target_type == 'person' else 'Юр. лицо' }}</span>
+            <span class="tag success">Опубликовано</span>
+          </div>
+          <h3><a href="{{ url_for('report_detail', report_id=report.id) }}">{{ report.title }}</a></h3>
+          <div class="muted"><strong>{{ report.target_name }}</strong> · {{ report.target_identifier }}</div>
+          <p>{{ report.body[:220] }}{% if report.body|length > 220 %}...{% endif %}</p>
+          <div class="muted small">Дата инцидента: {{ report.incident_date }} · Дата публикации: {{ report.published_at or '—' }}</div>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="card">Ничего не найдено.</div>
+    {% endif %}
+  </div>
+  <aside class="card">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li>Пользователь отправляет отзыв без регистрации.</li>
+      <li>Модератор проверяет текст до публикации.</li>
+      <li>После решения автор получает уведомление.</li>
+    </ol>
+    <a href="{{ url_for('submit_report') }}" class="button-link">Добавить отзыв</a>
+  </aside>
+</section>
+{% endblock %}

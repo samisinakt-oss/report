@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card narrow">
+  <h1>Вход модератора</h1>
+  <form method="post" class="form-grid">
+    <div>
+      <label>Логин</label>
+      <input name="login" required>
+    </div>
+    <div>
+      <label>Пароль</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit">Войти</button>
+  </form>
+  <p class="muted small">Тестовый доступ по умолчанию: admin / admin12345</p>
+</section>
+{% endblock %}

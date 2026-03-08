@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.SITE_NAME }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <a href="{{ url_for('index') }}" class="logo">{{ config.SITE_NAME }}</a>
+        <div class="subtitle">Отзывы о подозрительных сделках с премодерацией</div>
+      </div>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('submit_report') }}">Добавить отзыв</a>
+        <a href="{{ url_for('rules') }}">Правила</a>
+        {% if session.get('admin_logged_in') %}
+          <a href="{{ url_for('admin_dashboard') }}">Админка</a>
+          <a href="{{ url_for('admin_logout') }}">Выход</a>
+        {% else %}
+          <a href="{{ url_for('admin_login') }}">Вход модератора</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

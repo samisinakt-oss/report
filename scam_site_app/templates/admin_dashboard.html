@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="stack">
+  <div class="card">
+    <h1>Админ-панель</h1>
+    <p class="muted">Один модератор, логин/пароль, ручная публикация.</p>
+  </div>
+
+  <section class="card">
+    <h2>Отзывы на модерации</h2>
+    {% if pending_reports %}
+      <div class="stack">
+      {% for report in pending_reports %}
+        <div class="card report-card inner">
+          <h3>{{ report.title }}</h3>
+          <div class="muted"><strong>{{ report.target_name }}</strong> · {{ report.target_identifier }}</div>
+          <p>{{ report.body }}</p>
+          <div class="muted small">Инцидент: {{ report.incident_date }} · Email автора: {{ report.author_email }}</div>
+          <div class="admin-actions">
+            <form method="post" action="{{ url_for('moderate_report', report_id=report.id, action='publish') }}">
+              <input name="moderation_comment" placeholder="Комментарий модератора">
+              <button type="submit">Опубликовать</button>
+            </form>
+            <form method="post" action="{{ url_for('moderate_report', report_id=report.id, action='reject') }}">
+              <input name="moderation_comment" placeholder="Причина отклонения">
+              <button type="submit" class="danger">Отклонить</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+    {% else %}
+      <p>Новых отзывов нет.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Опубликованные записи</h2>
+    <div class="stack">
+      {% for report in published_reports %}
+        <div class="card report-card inner">
+          <h3>{{ report.title }}</h3>
+          <div class="muted"><strong>{{ report.target_name }}</strong> · {{ report.target_identifier }}</div>
+          <div class="muted small">ID: {{ report.id }} · Опубликовано: {{ report.published_at }}</div>
+          <form method="post" action="{{ url_for('moderate_report', report_id=report.id, action='hide') }}" class="admin-actions single">
+            <input name="moderation_comment" placeholder="Почему скрываем">
+            <button type="submit" class="danger">Скрыть</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="grid two-col">
+    <div class="card">
+      <h2>Жалобы</h2>
+      <div class="stack">
+        {% for item in complaints %}
+          <div class="card inner">
+            <div><strong>{{ item.report_title }}</strong></div>
+            <div class="muted small">{{ item.kind }} · {{ item.complainant_email }} · {{ item.created_at }}</div>
+            <p>{{ item.message }}</p>
+          </div>
+        {% else %}
+          <p>Жалоб нет.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <h2>Запросы на удаление/исправление</h2>
+      <div class="stack">
+        {% for item in removals %}
+          <div class="card inner">
+            <div><strong>{{ item.report_title }}</strong></div>
+            <div class="muted small">{{ item.reason }} · {{ item.requester_email }} · {{ item.created_at }}</div>
+            <p>{{ item.message }}</p>
+          </div>
+        {% else %}
+          <p>Запросов нет.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

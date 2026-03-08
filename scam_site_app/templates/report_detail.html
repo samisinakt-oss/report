@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid two-col">
+  <article class="card">
+    <div class="meta-row">
+      <span class="tag">{{ 'Физ. лицо' if report.target_type == 'person' else 'Юр. лицо' }}</span>
+      <span class="tag success">Проверено модератором</span>
+    </div>
+    <h1>{{ report.title }}</h1>
+    <div class="detail-list">
+      <div><strong>Кого касается:</strong> {{ report.target_name }}</div>
+      <div><strong>Идентификатор:</strong> {{ report.target_identifier }}</div>
+      <div><strong>Дата инцидента:</strong> {{ report.incident_date }}</div>
+      <div><strong>Дата публикации:</strong> {{ report.published_at or '—' }}</div>
+    </div>
+    <div class="text-box">{{ report.body }}</div>
+  </article>
+  <div class="stack">
+    <section class="card">
+      <h2>Пожаловаться модератору</h2>
+      <form method="post" action="{{ url_for('create_complaint', report_id=report.id) }}" class="form-grid">
+        <div>
+          <label>Причина</label>
+          <select name="kind" required>
+            <option value="">Выберите</option>
+            <option>Ложные сведения</option>
+            <option>Персональные данные</option>
+            <option>Оскорбления / угрозы</option>
+            <option>Нужно снять публикацию на проверку</option>
+          </select>
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" name="complainant_email" required>
+        </div>
+        <div class="full">
+          <label>Комментарий</label>
+          <textarea name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit">Отправить жалобу</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Запросить удаление/исправление записи</h2>
+      <form method="post" action="{{ url_for('request_removal', report_id=report.id) }}" class="form-grid">
+        <div>
+          <label>Email</label>
+          <input type="email" name="requester_email" required>
+        </div>
+        <div>
+          <label>Причина</label>
+          <select name="reason" required>
+            <option value="">Выберите</option>
+            <option>Я — указанное лицо / компания</option>
+            <option>Нужно исправить неточность</option>
+            <option>Нужно удалить запись</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Комментарий</label>
+          <textarea name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit">Отправить запрос</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

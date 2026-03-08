@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card narrow">
+  <h1>Добавить отзыв</h1>
+  <p class="muted">Все поля обязательны. Отзыв публикуется только после модерации.</p>
+  <form method="post" class="form-grid">
+    <div>
+      <label>О ком отзыв</label>
+      <select name="target_type" required>
+        <option value="">Выберите</option>
+        <option value="person">Физ. лицо</option>
+        <option value="company">Юр. лицо</option>
+      </select>
+    </div>
+    <div>
+      <label>ФИО или название компании</label>
+      <input name="target_name" required>
+    </div>
+    <div>
+      <label>Идентификатор: УНП, сайт, Telegram, номер договора</label>
+      <input name="target_identifier" required>
+    </div>
+    <div>
+      <label>Короткий заголовок</label>
+      <input name="title" required>
+    </div>
+    <div>
+      <label>Дата инцидента</label>
+      <input type="date" name="incident_date" required>
+    </div>
+    <div>
+      <label>Email автора</label>
+      <input type="email" name="author_email" required>
+    </div>
+    <div class="full">
+      <label>Описание ситуации</label>
+      <textarea name="body" rows="8" required></textarea>
+    </div>
+    <label class="checkbox full"><input type="checkbox" name="consent" value="yes" required> Я согласен с правилами публикации и подтверждаю достоверность изложенных мной фактов.</label>
+    <button type="submit">Отправить на модерацию</button>
+  </form>
+</section>
+{% endblock %}
